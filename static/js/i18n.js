@@ -30,7 +30,7 @@ const DE = {
     'in AI and software engineering: my work as an AI Engineer Lead at TELUS, and the AI products, data science and web solutions I build through my own company, MySoftwareSV, and on my own.':
         'in KI und Softwareentwicklung: meine Arbeit als AI Engineer Lead bei TELUS sowie die KI-Produkte, Data-Science- und Weblösungen, die ich mit meiner eigenen Firma MySoftwareSV und eigenständig entwickle.',
     'Open to work': 'Offen für neue Aufgaben',
-    'Looking for an AI Engineering role in Essen or Cologne, Germany': 'Auf der Suche nach einer Stelle als AI Engineer in Essen oder Köln',
+    'Looking for a job in Germany': 'Auf der Suche nach einer Stelle in Deutschland',
     'About to start my M.Sc. in Artificial Intelligence at IU International University of Applied Sciences (April 2027).':
         'Ich beginne in Kürze meinen M.Sc. in Artificial Intelligence an der IU Internationale Hochschule (April 2027).',
     'Contact Me': 'Kontakt aufnehmen',
@@ -46,11 +46,15 @@ const DE = {
     'I developed a full-stack billing system using React and a REST API, integrating multiple APIs for seamless communication. Designed and deployed on my own web server, it meets government standards for compliance.':
         'Ich habe ein Full-Stack-Abrechnungssystem mit React und einer REST-API entwickelt und dabei mehrere APIs für eine reibungslose Kommunikation integriert. Es wurde auf meinem eigenen Webserver konzipiert und betrieben und erfüllt die staatlichen Compliance-Vorgaben.',
     'Billing System': 'Abrechnungssystem',
-    'Personal project · Prototype': 'Eigenes Projekt · Prototyp',
-    'AI Language Learning App': 'KI-Sprachlern-App',
-    'A prototype built in a short time to show how easily a new application can be connected to AI APIs to gain new features. It is my personal tool for learning Spanish, English and German, with AI image generation, fact-checked translations, and voice practice with an AI tutor that corrects you as you speak.':
-        'Ein in kurzer Zeit gebauter Prototyp, der zeigt, wie einfach sich eine neue Anwendung mit KI-APIs verbinden lässt, um neue Funktionen zu gewinnen. Es ist mein persönliches Tool, um Spanisch, Englisch und Deutsch zu lernen, mit KI-Bildgenerierung, geprüften Übersetzungen und Sprechübungen mit einem KI-Tutor, der dich beim Sprechen korrigiert.',
-    'AI Language Learning App: the Writing practice settings': 'KI-Sprachlern-App: die Einstellungen der Schreibübung',
+    'Personal projects · 4 AI tools': 'Eigene Projekte · 4 KI-Tools',
+    'AI Tools I Built for My Own Life': 'KI-Tools für meinen eigenen Alltag',
+    'Four apps I built and use every day since moving to Germany, each connected to Claude through its API: a language learning app for German vocabulary, a bot that finds flats across nine housing portals, a studio that tailors my CV to each job offer, and an adaptive TOEFL practice platform.':
+        'Vier Apps, die ich gebaut habe und seit meinem Umzug nach Deutschland jeden Tag nutze, jede über die API mit Claude verbunden: eine Sprachlern-App für deutschen Wortschatz, ein Bot, der Wohnungen auf neun Wohnungsportalen findet, ein Studio, das meinen Lebenslauf an jede Stellenanzeige anpasst, und eine adaptive TOEFL-Übungsplattform.',
+    'German Vocabulary: the Writing practice settings': 'German Vocabulary: die Einstellungen der Schreibübung',
+    'Wohnung Bot: flat listings from nine portals': 'Wohnung Bot: Wohnungsanzeigen aus neun Portalen',
+    'CV Studio: CV editor and application tracker': 'CV Studio: Lebenslauf-Editor und Bewerbungsverfolgung',
+    'TOEFL Practice: the four adaptive sections': 'TOEFL Practice: die vier adaptiven Teile',
+    'Choose a project image': 'Projektbild auswählen',
     'RAG Portfolio Assistant': 'RAG-Portfolio-Assistent',
     'An intelligent AI assistant trained on my portfolio data using LangChain and RAG architecture. Features a quantized LLM optimized for CPU execution, deployed 24/7 on DigitalOcean with smart filtering to answer only portfolio-related questions.':
         'Ein intelligenter KI-Assistent, der mit LangChain und einer RAG-Architektur auf meine Portfolio-Daten trainiert wurde. Er nutzt ein quantisiertes, für CPUs optimiertes LLM, läuft rund um die Uhr auf DigitalOcean und beantwortet dank intelligenter Filterung nur Fragen zum Portfolio.',
@@ -85,7 +89,6 @@ const DE = {
     'Portfolio projects': 'Portfolio-Projekte',
     '· LLM configuration via API and self-hosted': '· LLM-Konfiguration per API und selbst gehostet',
     '· RAG Portfolio Assistant': '· RAG-Portfolio-Assistent',
-    '· AI Language Learning App': '· KI-Sprachlern-App',
     '· MCP servers and APIs connecting the LLM to client tools': '· MCP-Server und APIs, die das LLM mit den Tools des Kunden verbinden',
     '· benchmarking API vs. self-hosted LLMs': '· Benchmarking von API- vs. selbst gehosteten LLMs',
     '· the AI video and chatbot of this portfolio': '· das KI-Video und der Chatbot dieses Portfolios',

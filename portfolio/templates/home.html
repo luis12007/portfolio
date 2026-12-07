@@ -250,7 +250,7 @@
         <aside class="open-to-work project-animate" aria-label="Open to work">
           <span class="otw-badge"><span class="otw-dot" aria-hidden="true"></span>Open to work</span>
           <div class="otw-text">
-            <p class="otw-title">Looking for an AI Engineering role in Essen or Cologne, Germany</p>
+            <p class="otw-title">Looking for a job in Germany</p>
             <p class="otw-sub">
               About to start my M.Sc. in Artificial Intelligence at IU
               International University of Applied Sciences (April 2027).
@@ -361,18 +361,24 @@
             data-layout="text-left"
           >
             <div class="project-text">
-              <span class="project-org">Personal project · Prototype</span>
-              <h2 class="project-title">AI Language Learning App</h2>
+              <span class="project-org">Personal projects · 4 AI tools</span>
+              <h2 class="project-title">AI Tools I Built for My Own Life</h2>
               <p class="project-description">
-                A prototype built in a short time to show how easily a new
-                application can be connected to AI APIs to gain new features. It is
-                my personal tool for learning Spanish, English and German, with AI
-                image generation, fact-checked translations, and voice practice with
-                an AI tutor that corrects you as you speak.
+                Four apps I built and use every day since moving to Germany,
+                each connected to Claude through its API: a language learning app
+                for German vocabulary, a bot that finds flats across nine housing
+                portals, a studio that tailors my CV to each job offer, and an
+                adaptive TOEFL practice platform.
               </p>
+              <ul class="personal-chips" aria-label="Projects">
+                <li>German Vocabulary</li>
+                <li>Wohnung Bot</li>
+                <li>CV Studio</li>
+                <li>TOEFL Practice</li>
+              </ul>
               <button
                 class="project-button"
-                onclick="openProjectModal('vocabulary')"
+                onclick="openProjectModal('personal')"
               >
                 <span>View Project</span>
                 <svg class="button-icon" viewBox="0 0 24 24" fill="none">
@@ -386,11 +392,29 @@
                 </svg>
               </button>
             </div>
-            <div class="project-image project-image-contain">
-              <img
-                src="{% static 'public/vocabulary-app.webp' %}"
-                alt="AI Language Learning App: the Writing practice settings"
-              />
+            <div class="project-image personal-gallery" data-gallery>
+              <figure class="personal-slide is-active">
+                <img src="{% static 'public/vocabulary-app.webp' %}" alt="German Vocabulary: the Writing practice settings" />
+                <figcaption>German Vocabulary</figcaption>
+              </figure>
+              <figure class="personal-slide">
+                <img src="{% static 'public/wohnung.png' %}" alt="Wohnung Bot: flat listings from nine portals" loading="lazy" />
+                <figcaption>Wohnung Bot</figcaption>
+              </figure>
+              <figure class="personal-slide">
+                <img src="{% static 'public/cv-studio.png' %}" alt="CV Studio: CV editor and application tracker" loading="lazy" />
+                <figcaption>CV Studio</figcaption>
+              </figure>
+              <figure class="personal-slide">
+                <img src="{% static 'public/Toefl.png' %}" alt="TOEFL Practice: the four adaptive sections" loading="lazy" />
+                <figcaption>TOEFL Practice</figcaption>
+              </figure>
+              <div class="personal-dots" role="tablist" aria-label="Choose a project image">
+                <button type="button" class="is-active" aria-label="German Vocabulary"></button>
+                <button type="button" aria-label="Wohnung Bot"></button>
+                <button type="button" aria-label="CV Studio"></button>
+                <button type="button" aria-label="TOEFL Practice"></button>
+              </div>
             </div>
           </article>
 
@@ -878,35 +902,59 @@
             <p>Recommendations from my team are on my LinkedIn profile. I left the role when I moved to Germany, where I am looking for my next AI engineering position in Essen or Cologne while starting my M.Sc. in Artificial Intelligence.</p>
           `,
         },
-        vocabulary: {
-          title: "AI Language Learning App",
-          image: "{% static 'public/videos/vocabulary-app.mp4' %}",
-          buttonText: "Open the App",
-          buttonLink: "https://vocabulary-app-production-34bb.up.railway.app/",
+        personal: {
+          title: "AI Tools I Built for My Own Life",
+          gallery: [
+            { src: "{% static 'public/vocabulary-app.webp' %}", caption: "German Vocabulary" },
+            { src: "{% static 'public/wohnung.png' %}", caption: "Wohnung Bot" },
+            { src: "{% static 'public/cv-studio.png' %}", caption: "CV Studio" },
+            { src: "{% static 'public/Toefl.png' %}", caption: "TOEFL Practice" },
+          ],
+          links: [
+            { text: "German Vocabulary", link: "https://vocabulary-app-production-34bb.up.railway.app/" },
+            { text: "Wohnung Bot", link: "https://whnung-bot-production.up.railway.app/" },
+            { text: "TOEFL Practice", link: "https://praticing-english-production.up.railway.app/" },
+          ],
           description: `
-            <p><strong>Personal project · Prototype.</strong> I built this prototype in a short time to show how easily a new application can be connected to AI APIs and given new features. It is the tool I use myself to learn languages.</p>
+            <p><strong>Personal projects.</strong> When I moved to Germany I had four real problems: learning German, finding a flat, applying to jobs and preparing for the TOEFL. I solved each one with my own app. They are prototypes built quickly to show how easily a new application can be connected to AI APIs to gain new features, and I use all four every day.</p>
 
-            <p>A personalized, Quizlet-style app built for the way I study Spanish, English and German. Every word becomes a card with its translations, an AI-generated image and a progress score, and the app turns your own word list into games, reading, listening and conversation practice.</p>
+            <p>All four share the same approach: a simple, fast stack (Node.js, React, Next.js, SQLite or PostgreSQL), Claude through the Anthropic API for everything that needs language understanding, and the data kept under my control.</p>
 
-            <h3>AI Integration</h3>
+            <h3>German Vocabulary</h3>
+            <p>A personalized, Quizlet-style app for Spanish, English and German. Every word becomes a card with its translations, an AI-generated image and a progress score.</p>
+            <p class="modal-app-link"><a href="https://vocabulary-app-production-34bb.up.railway.app/" target="_blank" rel="noopener noreferrer">Open German Vocabulary ↗</a></p>
             <ul>
-              <li><strong>Image generation:</strong> each word gets an AI-generated image so it is easier to remember</li>
-              <li><strong>Fact check:</strong> translations are checked by AI before they are saved</li>
-              <li><strong>Voice:</strong> words are read out loud, and the app listens to you through the microphone</li>
-              <li><strong>AI-written reading texts:</strong> a new text every time, scored by an AI coach as you read it aloud</li>
-              <li><strong>Conversation tutor:</strong> talk with an AI tutor who answers out loud, gently corrects your mistakes and grades you at the end</li>
+              <li><strong>AI autocomplete and fact check:</strong> type one word and Claude fills in the three languages, article, plural and conjugations, and flags mistakes</li>
+              <li><strong>Practice modes:</strong> flashcards, matching, tests, writing, reading, listening, and German articles and conjugations</li>
+              <li><strong>Conversation tutor:</strong> talk out loud with an AI tutor who corrects you and grades you at the end</li>
             </ul>
 
-            <h3>Learning Modes</h3>
+            <h3>Wohnung Bot</h3>
+            <p>A flat-hunting bot for Cologne, Bonn and Düsseldorf that reads nine housing portals (WG-Gesucht, Kleinanzeigen, Wunderflats, HousingAnywhere and more) and puts every listing in one place.</p>
+            <p class="modal-app-link"><a href="https://whnung-bot-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Open Wohnung Bot ↗</a></p>
             <ul>
-              <li><strong>Learn:</strong> flashcards, then matching, then a test, with the same words in one session</li>
-              <li><strong>Writing:</strong> type the translation, with letter-by-letter feedback and German article checks</li>
-              <li><strong>Reading, Listening and Speaking:</strong> practice with your own words</li>
-              <li>Difficulty grows with every mistake, and a word counts as learned after 4 different days without a miss</li>
+              <li>Normalizes price (warm or cold rent), size, district, dates and deposit, and removes duplicates across portals</li>
+              <li>Filters by price, type, duration and sublets, marks new listings and checks whether they are still available</li>
+              <li><strong>AI analysis:</strong> Claude reviews a listing or contract clause by clause under German rental law, and writes messages to the landlord in German, English or Spanish</li>
             </ul>
 
-            <h3>Languages and Profiles</h3>
-            <p>Supports Spanish ↔ English, English ↔ German and all three together, with separate profiles, shared or private word lists, starred and hard words, and levels from A1 to B2 for conversations.</p>
+            <h3>CV Studio</h3>
+            <p>A local editor for European-style CVs and cover letters that also tracks every application.</p>
+            <p class="modal-app-link is-private">🔒 Private app: it holds my personal data, so it has no public link.</p>
+            <ul>
+              <li><strong>Tailor with AI:</strong> paste a job offer and Claude adapts the CV and cover letter from my base version, using the offer's keywords without inventing anything</li>
+              <li><strong>Tracking:</strong> stages from Sent to Offer, history, statistics and a calendar for interviews</li>
+              <li><strong>Job Bot:</strong> collects offers from job boards and company career pages, and the AI reviews and translates each one before I apply</li>
+            </ul>
+
+            <h3>TOEFL Practice</h3>
+            <p>An adaptive practice platform for the four TOEFL sections: Reading, Listening, Writing and Speaking.</p>
+            <p class="modal-app-link"><a href="https://praticing-english-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Open TOEFL Practice ↗</a></p>
+            <ul>
+              <li>Every task is generated by an LLM, so there is always new material</li>
+              <li>Difficulty goes up or down with each result, with daily goals and score progression</li>
+              <li>Built with Next.js, React, TypeScript, Tailwind CSS, PostgreSQL and Prisma</li>
+            </ul>
           `,
         },
         billing: {
@@ -1165,33 +1213,48 @@
             <p>Empfehlungen aus meinem Team findest du auf meinem LinkedIn-Profil. Ich habe die Rolle verlassen, als ich nach Deutschland gezogen bin. Hier suche ich meine nächste Stelle als AI Engineer in Essen oder Köln und beginne meinen M.Sc. in Artificial Intelligence.</p>
           `,
         },
-        vocabulary: {
-          title: "KI-Sprachlern-App",
-          buttonText: "App öffnen",
+        personal: {
+          title: "KI-Tools für meinen eigenen Alltag",
           description: `
-            <p><strong>Eigenes Projekt · Prototyp.</strong> Ich habe diesen Prototyp in kurzer Zeit gebaut, um zu zeigen, wie einfach sich eine neue Anwendung mit KI-APIs verbinden und um neue Funktionen erweitern lässt. Ich nutze das Tool selbst, um Sprachen zu lernen.</p>
+            <p><strong>Eigene Projekte.</strong> Als ich nach Deutschland gezogen bin, hatte ich vier echte Probleme: Deutsch lernen, eine Wohnung finden, mich auf Stellen bewerben und mich auf den TOEFL vorbereiten. Jedes davon habe ich mit einer eigenen App gelöst. Es sind schnell gebaute Prototypen, die zeigen, wie einfach sich eine neue Anwendung mit KI-APIs verbinden lässt, um neue Funktionen zu gewinnen, und ich nutze alle vier jeden Tag.</p>
 
-            <p>Eine personalisierte App im Stil von Quizlet, gebaut für die Art, wie ich Spanisch, Englisch und Deutsch lerne. Jedes Wort wird zu einer Karte mit Übersetzungen, einem KI-generierten Bild und einem Fortschrittswert, und die App macht aus deiner eigenen Wortliste Spiele, Lese-, Hör- und Gesprächsübungen.</p>
+            <p>Alle vier folgen demselben Ansatz: ein einfacher, schneller Stack (Node.js, React, Next.js, SQLite oder PostgreSQL), Claude über die Anthropic-API für alles, was Sprachverständnis braucht, und die Daten bleiben unter meiner Kontrolle.</p>
 
-            <h3>KI-Integration</h3>
+            <h3>German Vocabulary</h3>
+            <p>Eine personalisierte App im Stil von Quizlet für Spanisch, Englisch und Deutsch. Jedes Wort wird zu einer Karte mit Übersetzungen, einem KI-generierten Bild und einem Fortschrittswert.</p>
+            <p class="modal-app-link"><a href="https://vocabulary-app-production-34bb.up.railway.app/" target="_blank" rel="noopener noreferrer">German Vocabulary öffnen ↗</a></p>
             <ul>
-              <li><strong>Bildgenerierung:</strong> Jedes Wort bekommt ein KI-generiertes Bild, damit man es sich leichter merkt</li>
-              <li><strong>Faktencheck:</strong> Übersetzungen werden vor dem Speichern von der KI geprüft</li>
-              <li><strong>Sprache:</strong> Wörter werden vorgelesen, und die App hört dir über das Mikrofon zu</li>
-              <li><strong>KI-generierte Lesetexte:</strong> jedes Mal ein neuer Text, den ein KI-Coach bewertet, während du ihn laut vorliest</li>
-              <li><strong>Gesprächs-Tutor:</strong> Sprich mit einem KI-Tutor, der laut antwortet, deine Fehler behutsam korrigiert und dich am Ende bewertet</li>
+              <li><strong>KI-Autovervollständigung und Faktencheck:</strong> Ein Wort eintippen, und Claude ergänzt die drei Sprachen, Artikel, Plural und Konjugationen und markiert Fehler</li>
+              <li><strong>Übungsmodi:</strong> Karteikarten, Zuordnen, Tests, Schreiben, Lesen, Hören sowie deutsche Artikel und Konjugationen</li>
+              <li><strong>Gesprächs-Tutor:</strong> Sprich laut mit einem KI-Tutor, der dich korrigiert und am Ende bewertet</li>
             </ul>
 
-            <h3>Lernmodi</h3>
+            <h3>Wohnung Bot</h3>
+            <p>Ein Bot für die Wohnungssuche in Köln, Bonn und Düsseldorf, der neun Wohnungsportale liest (WG-Gesucht, Kleinanzeigen, Wunderflats, HousingAnywhere und weitere) und alle Anzeigen an einem Ort zusammenführt.</p>
+            <p class="modal-app-link"><a href="https://whnung-bot-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Wohnung Bot öffnen ↗</a></p>
             <ul>
-              <li><strong>Lernen:</strong> Karteikarten, dann Zuordnen, dann ein Test, mit denselben Wörtern in einer Sitzung</li>
-              <li><strong>Schreiben:</strong> Übersetzung eintippen, mit Feedback Buchstabe für Buchstabe und Prüfung der deutschen Artikel</li>
-              <li><strong>Lesen, Hören und Sprechen:</strong> Übungen mit deinen eigenen Wörtern</li>
-              <li>Die Schwierigkeit steigt mit jedem Fehler, und ein Wort gilt als gelernt, wenn du es an 4 verschiedenen Tagen fehlerfrei kannst</li>
+              <li>Vereinheitlicht Preis (warm oder kalt), Größe, Stadtteil, Termine und Kaution und entfernt Duplikate zwischen den Portalen</li>
+              <li>Filtert nach Preis, Typ, Dauer und Zwischenmiete, markiert neue Anzeigen und prüft, ob sie noch verfügbar sind</li>
+              <li><strong>KI-Analyse:</strong> Claude prüft eine Anzeige oder einen Vertrag Klausel für Klausel nach deutschem Mietrecht und schreibt Nachrichten an Vermieter auf Deutsch, Englisch oder Spanisch</li>
             </ul>
 
-            <h3>Sprachen und Profile</h3>
-            <p>Unterstützt Spanisch ↔ Englisch, Englisch ↔ Deutsch und alle drei zusammen, mit getrennten Profilen, geteilten oder privaten Wortlisten, markierten und schwierigen Wörtern sowie Niveaus von A1 bis B2 für Gespräche.</p>
+            <h3>CV Studio</h3>
+            <p>Ein lokaler Editor für Lebensläufe und Anschreiben im europäischen Stil, der zugleich jede Bewerbung verfolgt.</p>
+            <p class="modal-app-link is-private">🔒 Private App: Sie enthält meine persönlichen Daten und hat daher keinen öffentlichen Link.</p>
+            <ul>
+              <li><strong>Mit KI anpassen:</strong> Stellenanzeige einfügen, und Claude passt Lebenslauf und Anschreiben auf Basis meiner Grundversion an, mit den Schlüsselwörtern der Anzeige und ohne etwas zu erfinden</li>
+              <li><strong>Bewerbungsverfolgung:</strong> Phasen von „Gesendet“ bis „Angebot“, Verlauf, Statistiken und ein Kalender für Vorstellungsgespräche</li>
+              <li><strong>Job Bot:</strong> sammelt Stellen aus Jobbörsen und Karriereseiten von Unternehmen, und die KI prüft und übersetzt jede einzelne, bevor ich mich bewerbe</li>
+            </ul>
+
+            <h3>TOEFL Practice</h3>
+            <p>Eine adaptive Übungsplattform für die vier TOEFL-Teile: Reading, Listening, Writing und Speaking.</p>
+            <p class="modal-app-link"><a href="https://praticing-english-production.up.railway.app/" target="_blank" rel="noopener noreferrer">TOEFL Practice öffnen ↗</a></p>
+            <ul>
+              <li>Jede Aufgabe wird von einem LLM erzeugt, es gibt also immer neues Material</li>
+              <li>Die Schwierigkeit steigt oder sinkt mit jedem Ergebnis, mit Tageszielen und Punkteverlauf</li>
+              <li>Gebaut mit Next.js, React, TypeScript, Tailwind CSS, PostgreSQL und Prisma</li>
+            </ul>
           `,
         },
         billing: {
@@ -1386,6 +1449,47 @@
         },
       };
 
+      // Rotating image gallery (personal projects): crossfades every 4 s,
+      // dots jump to a slide, pauses on hover and with reduced motion.
+      function initGallery(root) {
+        const slides = [...root.querySelectorAll(".personal-slide")];
+        const dots = [...root.querySelectorAll(".personal-dots button")];
+        if (slides.length < 2) return () => {};
+        let index = 0;
+        let timer = null;
+        const show = (i) => {
+          index = (i + slides.length) % slides.length;
+          slides.forEach((s, k) => s.classList.toggle("is-active", k === index));
+          dots.forEach((d, k) => {
+            d.classList.toggle("is-active", k === index);
+            d.setAttribute("aria-current", k === index ? "true" : "false");
+          });
+        };
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const start = () => {
+          if (reduced || timer) return;
+          timer = setInterval(() => show(index + 1), 4000);
+        };
+        const stop = () => {
+          clearInterval(timer);
+          timer = null;
+        };
+        dots.forEach((d, k) =>
+          d.addEventListener("click", (e) => {
+            e.stopPropagation();
+            stop();
+            show(k);
+            start();
+          })
+        );
+        root.addEventListener("mouseenter", stop);
+        root.addEventListener("mouseleave", start);
+        start();
+        return stop;
+      }
+      document.querySelectorAll(".projects [data-gallery]").forEach(initGallery);
+      let stopModalGallery = () => {};
+
       // Modal functionality
       function openProjectModal(projectKey) {
         if (!projectData[projectKey]) return;
@@ -1404,6 +1508,19 @@
 
         // Function to create media element based on file type
         function createMediaElement(imageSrc, title) {
+          if (project.gallery) {
+            const slides = project.gallery
+              .map((item, i) => `
+        <figure class="personal-slide${i === 0 ? " is-active" : ""}">
+          <img src="${item.src}" alt="${item.caption}" />
+          <figcaption>${item.caption}</figcaption>
+        </figure>`)
+              .join("");
+            const dots = project.gallery
+              .map((item, i) => `<button type="button"${i === 0 ? ' class="is-active"' : ""} aria-label="${item.caption}"></button>`)
+              .join("");
+            return `<div class="personal-gallery modal-gallery" data-gallery>${slides}<div class="personal-dots">${dots}</div></div>`;
+          }
           if (!imageSrc) {
             return `
         <div class="project-placeholder modal-placeholder" aria-hidden="true">
@@ -1448,6 +1565,13 @@
         <button type="button" class="modal-action-button" id="modalChatButton">
           <span>${project.buttonText}</span>${buttonIcon}
         </button>`;
+        } else if (project.links) {
+          actionButton = project.links
+            .map((l) => `
+        <a href="${l.link}" target="_blank" rel="noopener noreferrer" class="modal-action-button">
+          <span>${l.text}</span>${buttonIcon}
+        </a>`)
+            .join("");
         } else if (project.buttonLink) {
           actionButton = `
         <a href="${project.buttonLink}" target="_blank" rel="noopener noreferrer" class="modal-action-button">
@@ -1465,6 +1589,10 @@
       ${actionButton ? `<div class="modal-action-container">${actionButton}</div>` : ""}
     </div>
   `;
+
+        stopModalGallery();
+        const modalGallery = modalContent.querySelector("[data-gallery]");
+        stopModalGallery = modalGallery ? initGallery(modalGallery) : () => {};
 
         const chatButton = document.getElementById("modalChatButton");
         if (chatButton) {
@@ -1491,6 +1619,8 @@
         modalOverlay.classList.remove("active");
         document.body.style.overflow = "";
         // Drop the content so the autoplaying video stops downloading/playing.
+        stopModalGallery();
+        stopModalGallery = () => {};
         document.getElementById("modalContent").innerHTML = "";
         modalReturnFocus?.focus?.({ preventScroll: true });
         modalReturnFocus = null;

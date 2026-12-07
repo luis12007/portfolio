@@ -951,3 +951,138 @@
 .projects-grid .project-image {
     cursor: pointer;
 }
+
+/* ===== PERSONAL PROJECTS: 4 apps in one card ===== */
+.personal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: -0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.personal-chips li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(53, 76, 107, 0.08);
+    border: 1px solid rgba(53, 76, 107, 0.16);
+    color: #354c6b;
+    font-family: var(--font-nunito), sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Rotating gallery: the slides stack and crossfade */
+.personal-gallery {
+    position: relative;
+    background: #fff;
+}
+
+.personal-gallery .personal-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.personal-gallery .personal-slide.is-active {
+    opacity: 1;
+}
+
+/* Fill the whole frame like the other projects; crop from the top-left so
+   each app's header stays visible */
+.personal-gallery .personal-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+}
+
+.personal-gallery figcaption {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: #354c6b;
+    color: #fff;
+    font-family: var(--font-nunito), sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.personal-dots {
+    position: absolute;
+    padding: 0.45rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    right: 1rem;
+    bottom: 0.9rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 1;
+}
+
+.personal-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(53, 76, 107, 0.25);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.personal-dots button.is-active {
+    width: 26px;
+    background: #354c6b;
+}
+
+.personal-dots button:focus-visible {
+    outline: 2px solid #6fd3a8;
+    outline-offset: 2px;
+}
+
+.modal-gallery {
+    width: 100%;
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .personal-gallery .personal-slide {
+        transition: none;
+    }
+}
+
+/* Several app links in one modal (personal projects) */
+.modal-action-container {
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.modal-app-link {
+    margin: -0.25rem 0 0.75rem;
+    font-weight: 600;
+}
+
+.modal-app-link a {
+    color: #2f7a57;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+.modal-app-link a:hover {
+    color: #354c6b;
+}
+
+.modal-app-link.is-private {
+    color: #6b7686;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
