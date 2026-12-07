@@ -61,7 +61,7 @@ class PageTests(TestCase):
         html = self.client.get(reverse('home')).content.decode()
         titles = re.findall(r'<h2 class="project-title">\s*(.*?)\s*</h2>', html)
         self.assertEqual(titles[:3], [
-            'AI Engineer Lead at TELUS', 'SaaS Billing System', 'AI Language Learning App',
+            'AI Engineer Lead at TELUS', 'SaaS Billing System', 'AI Tools I Built for My Own Life',
         ])
         self.assertEqual(len(titles), 8)
         # "open to work" is the highlight; TELUS comes first, then the company projects
@@ -70,7 +70,7 @@ class PageTests(TestCase):
         self.assertLess(html.index('<h2 class="project-title">AI Engineer Lead at TELUS'), html.index('class="projects-group-label"'))
         self.assertLess(html.index('class="projects-group-label"'), html.index('SaaS Billing System'))
         self.assertEqual(html.count('<span class="project-org">MySoftwareSV</span>'), 5)
-        self.assertIn('https://vocabulary-app-production-34bb.up.railway.app/', html)
+        self.assertIn('https://vocabulary-app-production-34bb.up.railway.app/demo', html)
         for removed in ('Voice Translation', 'anime', 'ippo'):
             self.assertNotIn(removed, html)
 
