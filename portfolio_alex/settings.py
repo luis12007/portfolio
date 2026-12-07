@@ -28,12 +28,14 @@ ALLOWED_HOSTS = [
     "[::1]",
     "testserver",
     "portfolio-production-319e.up.railway.app",
+    "alexmtz.up.railway.app",
     "myspaceai.online",
     "www.myspaceai.online",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://portfolio-production-319e.up.railway.app",
+    "https://alexmtz.up.railway.app",
     "https://myspaceai.online",
     "https://www.myspaceai.online",
 ]
